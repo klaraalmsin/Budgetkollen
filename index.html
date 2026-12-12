@@ -47,7 +47,7 @@
 
         .flik-knapp {
             flex: 1;
-            background-color: #cbd5e0;
+            background-color: #5a474773;
             color: var(--text-main);
             border: none;
             padding: 12px;
@@ -61,7 +61,7 @@
 
         .flik-knapp.aktiv {
             background-color: var(--primary);
-            color: white;
+            color: rgb(245, 238, 238);
         }
 
         .sida {
@@ -150,15 +150,14 @@
         }
 
         li {
-            background: #f5eadb;
+            background: #49332a2f;
             padding: 10px 15px;
-            border-radius: 6px;
+            border-radius: 7px;
             margin-bottom: 8px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             font-size: 0.9rem;
-            border-left: 4px solid #f5f3ec;
         }
 
         li button {
@@ -173,7 +172,7 @@
 
         li button:hover {
             background-color: #3a300e;
-            color: white;
+            color: rgba(255, 255, 255, 0.541);
             border-color: #3a300e;
         }
 
@@ -194,7 +193,7 @@
         .resultat-total {
             display: flex;
             justify-content: space-between;
-            font-size: 1.2rem;
+            font-size: 1.1rem;
             font-weight: 600;
             margin-top: 10px;
             padding-top: 10px;
@@ -208,22 +207,22 @@
 
     <!-- FLIKMENY -->
     <div class="flik-meny">
-        <button class="flik-knapp aktiv" onclick="bytSida('testaKopSida')">🛒 Testa köp</button>
-        <button class="flik-knapp" onclick="bytSida('installningarSida')">⚙️ Grunduppgifter</button>
+        <button class="flik-knapp aktiv" onclick="bytSida('testaKopSida')">Planerat inköp</button>
+        <button class="flik-knapp" onclick="bytSida('installningarSida')">Budget</button>
     </div>
 
     <!-- SIDA 1: TESTA KÖP -->
     <div id="testaKopSida" class="sida aktiv">
         <section>
-            <h2>3. Testa ett planerat köp</h2>
+            <h2>3. Vad planeras det att köpa?</h2>
             <div class="flex" style="align-items: flex-end;">
-                <label style="flex: 2;">Pris på saken du vill köpa:<input type="number" id="kopInput" placeholder="0"></label>
+                <label style="flex: 2;">Ange priset:<input type="number" id="kopInput" placeholder="0"></label>
                 <button id="kollaRadKnapp" style="flex: 1; margin-top: 0;">Har jag råd?</button>
             </div>
         </section>
 
         <section>
-            <h2>Resultat & Prognos</h2>
+            <h2>Resultat</h2>
             <div id="resultatVy" class="resultat-box">
                 Fyll i dina värden för att se din beräkning.
             </div>
@@ -235,7 +234,7 @@
         <section>
             <h2>1. Inkomst & Lön</h2>
             <div class="flex">
-                <label>Nuvarande saldo (kr):<input type="number" id="saldoInput" value="15000"></label>
+                <label>Månadslön (kr):<input type="number" id="saldoInput" value="15000"></label>
                 <label>Nästa lön (kr):<input type="number" id="lonInput" value="25000"></label>
                 <label>Nästa lönedatum:<input type="date" id="lonDatumInput" value="2027-01-25"></label>
             </div>
@@ -244,7 +243,7 @@
         <section>
             <h2>2. Lägg till kostnad</h2>
             <div class="flex">
-                <label>Namn:<input type="text" id="utgiftNamn" placeholder="T.ex. Hyra eller Mat"></label>
+                <label>Namn:<input type="text" id="utgiftNamn" placeholder="T.ex. Hyra"></label>
                 <label>Belopp (kr):<input type="number" id="utgiftBelopp" placeholder="0"></label>
                 <label>Datum:<input type="date" id="utgiftDatum"></label>
             </div>
@@ -255,7 +254,7 @@
                         <option value="lopande">Löpande kostnad (Mat, nöje etc.)</option>
                     </select>
                 </label>
-                <button id="laggTillKnapp">Lägg till i listan</button>
+                <button id="laggTillKnapp">Lägg till i din budget</button>
             </div>
             
             <h3>Dina registrerade kostnader:</h3>
@@ -263,7 +262,6 @@
         </section>
     </div>
 
-    <!-- Tänk på att namnet här ska matcha din JavaScript-fil (t.ex. app.js eller script.js) -->
     <script src="script.js"></script>
 </body>
 </html>

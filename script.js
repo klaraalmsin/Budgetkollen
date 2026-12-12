@@ -52,15 +52,15 @@ function kalkyleraBudget() {
 
         // Skapa listobjekt i gränssnittet
         const li = document.createElement('li');
-        const typEtikett = utgift.typ === 'autogiro' ? 'Autogiro' : '💸 Löpande';
+        const typEtikett = utgift.typ === 'autogiro' ? 'Autogiro' : 'Löpande';
         
         // Sätt en röd eller blå kant baserat på utgiftstyp för extra tydlighet
         li.style.borderLeftColor = utgift.typ === 'autogiro' ? '#4a5568' : '#718096';
         
         li.innerHTML = `
-            <span><strong>${utgift.namn}</strong> - ${utgift.belopp} kr (${typEtikett}) <br><small style="color: #718096;">${utgift.datum}</small></span>
+            <span><strong>${utgift.namn}</strong> - ${utgift.belopp} kr (${typEtikett}) <br><small style="color: #1d1212;">${utgift.datum}</small></span>
             <div style="display: flex; gap: 5px;">
-                <button onclick="startaRedigering(${index})" style="background-color: #cbd5e0; color: #2d3748;">Ändra</button>
+                <button onclick="startaRedigering(${index})">Ändra</button>
                 <button onclick="taBortUtgift(${index})">Ta bort</button>
             </div>
         `;
@@ -93,15 +93,11 @@ function kalkyleraBudget() {
         </div>
         <div class="resultat-rad">
             <span>Reserverat för kommande autogiron:</span>
-            <strong style="color: #e53e3e;">-${kommandeAutogiroSumma} kr</strong>
-        </div>
-        <div class="resultat-rad">
-            <span>Inplanerade löpande kostnader:</span>
-            <strong style="color: #e53e3e;">-${kommandeLopandeSumma} kr</strong>
+            <strong style="color: #1f1515;">-${kommandeAutogiroSumma} kr</strong>
         </div>
         <div class="resultat-total">
-            <span>Ditt fria utrymme just nu:</span>
-            <span style="color: ${pengarKvarAttLevaPa >= 0 ? '#38a169' : '#e53e3e'};">${pengarKvarAttLevaPa} kr</span>
+            <span>Kvar av lön efter inköp:</span>
+            <span style="color: ${pengarKvarAttLevaPa >= 0 ? '#1f4430' : '#4b2525'};">${pengarKvarAttLevaPa} kr</span>
         </div>
     `;
 
@@ -129,7 +125,7 @@ laggTillKnapp.addEventListener('click', () => {
     } else {
         utgifter[redigerarIndex] = { namn, belopp, datum, typ };
         redigerarIndex = -1;
-        laggTillKnapp.textContent = "Lägg till i listan";
+        laggTillKnapp.textContent = "Lägg till i din budget";
     }
     
     // Nollställ fälten för nästa inmatning
@@ -142,7 +138,7 @@ laggTillKnapp.addEventListener('click', () => {
 window.taBortUtgift = function(index) {
     if (redigerarIndex === index) {
         redigerarIndex = -1;
-        laggTillKnapp.textContent = "Lägg till i listan";
+        laggTillKnapp.textContent = "Lägg till i din budget";
         utgiftNamn.value = "";
         utgiftBelopp.value = "";
     }
@@ -180,9 +176,9 @@ kollaRadKnapp.addEventListener('click', () => {
     const saldoEfterKop = frittUtrymme - kopSumma;
 
     if (frittUtrymme >= kopSumma) {
-        alert(`✅ Det går bra! Du har råd.\n\nNär köpet är gjort och alla framtida räkningar innan nästa lön är undanstoppade, har du fortfarande ${saldoEfterKop} kr kvar att röra dig med.`);
+        alert(`Det går bra! Du har råd.\n\nNär köpet är gjort och alla framtida räkningar innan nästa lön är undanstoppade, har du fortfarande ${saldoEfterKop} kr kvar att röra dig med.`);
     } else {
-        alert(`❌ Stopp! Du har inte råd.\n\nDu saknar ${Math.abs(saldoEfterKop)} kr. Om du genomför köpet riskerar du att inte kunna täcka dina kommande autogiron eller inplanerade utgifter innan nästa lön.`);
+        alert(`Du har ikke råd min vän!\n\nDu saknar ${Math.abs(saldoEfterKop)} kr. Om du genomför köpet riskerar du att inte kunna täcka dina kommande autogiron eller inplanerade utgifter innan nästa lön.`);
     }
 });
 
@@ -206,5 +202,19 @@ window.bytSida = function(sidaId) {
 saldoInput.addEventListener('input', kalkyleraBudget);
 lonDatumInput.addEventListener('change', kalkyleraBudget);
 
-// Starta appen vid laddning
 kalkyleraBudget();
+
+// >>> NYTT: KONTROLLERA OM DET ÄR FÖRSTA BESÖKET
+// Vi kollar om vår flagga "har_besokt_forut" saknas i minnet
+if (!localStorage.getItem('har_besokt_forut')) {
+    
+    // 1. Skicka användaren till Grunduppgifter-sidan direkt
+    bytSida('installningarSida');
+    
+    // 2. Spara flaggan i minnet så appen vet att du har varit här nu
+    localStorage.setItem('har_besokt_forut', 'true');
+    
+} else {
+    // Om flaggan finns (det är inte ditt första besök), se till att du hamnar på Testa köp
+    bytSida('testaKopSida');
+}
