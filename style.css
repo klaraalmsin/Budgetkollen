@@ -1,0 +1,5 @@
+.flik-meny { display: flex; gap: 10px; margin-bottom: 25px; }
+.flik-knapp { flex: 1; padding: 12px; font-weight: 600; cursor: pointer; border-radius: 8px; border: none; background: #cbd5e0; }
+.flik-knapp.aktiv { background-color: var(--primary); color: white; }
+.sida { display: none; }
+.sida.aktiv { display: block; }
