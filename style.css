@@ -11,6 +11,12 @@
   --success: #c0a19ee3;            
   --danger: #5a3b3b;             
   
+  --font-main: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-heading: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  --weight-normal: 500;   
+  --weight-bold: 700;  
+
   --border-radius: 24px;         
   --studio-border: 2px solid #44231e; 
   --cozy-shadow: 3px 3px 0px rgba(68, 35, 30, 0.15); 
@@ -24,7 +30,15 @@ body {
   margin: 40px auto; 
   padding: 0 20px; 
   line-height: 1.6; 
+  width: 100% !important;
+  max-width: 650px !important; 
+  
+  margin: 20px auto !important; 
+  padding: 0 12px !important; /* Säkerhetsmarginal till mobilens skärmkant */
+  box-sizing: border-box !important;
+  line-height: 1.6; 
 }
+
 
 h1 {
   font-family: 'Playfair Display', serif;
@@ -40,15 +54,17 @@ h1 {
    ========================================== */
 .flik-meny { 
   display: flex; 
-  gap: 12px; 
-  margin-bottom: 30px; 
+  gap: 8px; 
+  margin-bottom: 25px; 
+  width: 100%;
 }
 
 .flik-knapp { 
   flex: 1; 
-  padding: 14px 12px; 
+  padding: 12px 8px; 
   font-weight: 600; 
   font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
   cursor: pointer; 
   border-radius: 16px; 
   border: var(--studio-border); 
@@ -56,6 +72,7 @@ h1 {
   color: var(--text-main);
   box-shadow: 2px 2px 0px var(--text-main); 
   transition: all 0.1s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap;
 }
 
 .flik-knapp:hover {
@@ -83,20 +100,21 @@ h1 {
    ========================================== */
 section {
   background: var(--card-bg);
-  padding: 30px 25px;
-  margin-bottom: 30px;
+  padding: 20px 16px;
+  margin-bottom: 25px;
   border-radius: var(--border-radius); 
   border: var(--studio-border); 
   box-shadow: var(--cozy-shadow); 
   position: relative;
   text-align: center; 
+  box-sizing: border-box !important;
 }
 
 h2 {
-  font-size: 1.35rem;
+  font-size: 1.25rem;
   font-weight: 700;
   margin-top: 0;
-  margin-bottom: 25px;
+  margin-bottom: 20px;
   color: var(--text-main);
   position: relative;
   padding-bottom: 12px;
@@ -104,26 +122,28 @@ h2 {
 }
 
 h3 {
-  font-size: 1rem;
-  font-weight: 600;
+  font-size: 0.95rem;
+  font-weight: var(--weight-bold);
   margin-top: 20px;
   margin-bottom: 10px;
+  text-align: left;
 }
 
 .flex { 
-  display: flex; 
-  gap: 15px; 
-  margin-bottom: 15px; 
-  flex-wrap: wrap;
+  display: flex !important; 
+  gap: 12px !important; 
+  margin-bottom: 15px !important;
+  flex-direction: column !important; 
 }
 
 .flex label {
-  flex: 1;
-  min-width: 140px;
+  width: 100% !important;
   font-size: 0.85rem;
-  font-weight: 500;
+  font-weight: var(--weight-bold);
   color: var(--text-muted);
   text-align: left;
+  display: flex;
+  flex-direction: column;
 }
 
 /* ==========================================
@@ -133,12 +153,13 @@ input, select, section button {
   background-color: #fffbf7 !important;
   border: var(--studio-border) !important;
   border-radius: 12px !important;
-  padding: 10px 12px !important;
+  padding: 12px !important; /* Skönare och större tryckyta för fingrar på mobilen */
   color: var(--text-main) !important;
-  font-family: 'Inter', sans-serif;
-  font-weight: 550;
-  width: 280px;
-  box-sizing: border-box;
+  font-family: var(--font-main);
+  width: 100% !important;
+  box-sizing: border-box !important;
+  margin-top: 4px;
+  font-size: 0.95rem;
 }
 
 input:focus, select:focus {
@@ -149,10 +170,19 @@ input:focus, select:focus {
 section button {
   background-color: var(--primary);
   color: var(--text-muted);
-  font-weight: 700;
+  font-weight: var(--weight-bold);
   cursor: pointer;
-  margin-top: 15px;
+  margin-top: 10px;
   box-shadow: 2px 2px 0px var(--text-main);
+}
+
+@media (min-width: 480px) {
+  .flex {
+    flex-direction: row !important; 
+  }
+  section {
+    padding: 30px 25px;
+  }
 }
 
 section button:hover {
@@ -215,29 +245,30 @@ li button:hover {
 }
 
 .resultat-total {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.95rem;
-  font-weight: 600;
-  margin-top: 10px;
-  padding-top: 10px;
-  border-top: 1.3px solid var(--text-main);
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  font-size: 1.1rem !important;
+  font-weight: 700 !important; /* Gör texten "Din dagsbudget" extra fyllig */
+  margin-top: 12px !important;
+  padding-top: 12px !important;
+  border-top: 2px dashed var(--text-main) !important; 
 }
-
 /* ==========================================
    5. TRÄNINGSKALENDER: BEHÅLLARE & RUTNÄT
    ========================================== */
 .ac-calendar-container {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-main);
   background-color: rgba(95, 66, 60, 0.151); 
   color: #44231e; 
-  width: 100%;
-  max-width: 450px; 
-  padding: 20px;
+
+  width: 100% !important;
+  max-width: 450px !important; 
+  padding: 12px !important; /* Mindre padding på mobilen för att spara utrymme */
   border-radius: 18px; 
   border: 2px solid #44231e !important; 
   user-select: none;
-  box-sizing: border-box;
+  box-sizing: border-box !important;
   margin: 0 auto !important; 
 }
 
@@ -246,17 +277,17 @@ li button:hover {
   flex-direction: row !important;
   justify-content: space-between !important;
   align-items: center !important; 
-  margin-bottom: 20px !important;
+  margin-bottom: 15px !important;
   width: 100% !important;
   height: 35px !important; 
 }
 
 .ac-month-title {
-  font-size: 1rem !important;
+  font-size: 0.95rem !important;
   font-weight: 700 !important;
-  letter-spacing: 0.5px !important;
+  letter-spacing: 0.3px !important;
   white-space: nowrap !important;
-  color: #30201d !important;
+  color: #44231e !important;
   flex: 1 !important; 
   display: flex !important;
   justify-content: center !important; 
@@ -284,7 +315,6 @@ li button:hover {
   align-items: center !important;
   justify-content: center !important;
   box-sizing: border-box !important;
-  transition: all 0.1s ease !important;
 }
 
 .ac-arrow:hover {
@@ -303,34 +333,35 @@ li button:hover {
   grid-template-columns: repeat(7, 1fr) !important;
   text-align: center !important;
   width: 100% !important;
+  box-sizing: border-box !important;
 }
 
 .ac-weekdays {
   font-size: 0.8rem;
   font-weight: bold;
-  color: #3b2b25; 
-  margin-bottom: 12px;
+  color: #4b30258a; 
+  margin-bottom: 8px;
 }
 
 .ac-days {
   font-size: 0.85rem;
-  row-gap: 12px; 
+  row-gap: 8px;
 }
 
 /* ==========================================
    6. TRÄNINGSKALENDER: DAGAR, DATUM & BOXAR
    ========================================== */
 .ac-days div:not(.empty) {
-  height: 50px !important; 
-  width: 50px !important; 
-  max-width: 50px !important;
-  min-width: 50px !important;
+  width: 92% !important; 
   margin: 0 auto !important;
+  aspect-ratio: 0.95 / 1 !important; 
+  height: auto !important; 
+  min-height: 42px !important;
   display: flex !important;
   flex-direction: column !important; 
   align-items: center !important;
   justify-content: flex-start !important; 
-  padding: 4px 2px !important;
+  padding: 4px 1px !important;
   position: relative; 
   border-radius: 8px !important; 
   border: 0.5px solid #44231e6c !important; 
@@ -344,12 +375,12 @@ li button:hover {
 .ac-day-number {
   font-weight: 700;
   font-size: 0.80rem;
-  margin-bottom: 2px;
+  margin-bottom: 1px;
   flex-shrink: 0; 
 }
 
 .ac-day-text {
-  font-size: 0.65rem !important;
+  font-size: 0.55rem !important; /* Något mindre text på mobilen så den ryms på raden */
   line-height: 1.1 !important;
   font-weight: 600;
   color: #352725 !important;
@@ -360,6 +391,7 @@ li button:hover {
   box-sizing: border-box !important;
   white-space: nowrap !important; 
   overflow: hidden !important;    
+  text-overflow: ellipsis; /* Lägger till "..." om ordet är för långt på smal mobil */
   text-align: center;
   flex-shrink: 0;
 }
@@ -367,14 +399,13 @@ li button:hover {
 .ac-days div:not(.empty):hover {
   background-color: rgba(117, 74, 63, 0.08) !important; 
   transform: translate(-1px, -1px);
-  box-shadow: 3px 3px 0px rgba(68, 35, 30, 0.2) !important;
+  box-shadow: 2px 2px 0px rgba(68, 35, 30, 0.2) !important;
 }
 
 .ac-days .today {
   background-color: rgba(117, 74, 63, 0.15) !important; 
   border-color: var(--primary) !important;
 }
-
 .ac-days .today .ac-day-number {
   color: var(--primary); 
 }
@@ -403,6 +434,19 @@ li button:hover {
   transform: translate(0px, 0px);
 }
 
+@media (min-width: 480px) {
+  .ac-calendar-container {
+    padding: 20px !important;
+  }
+  .ac-days div:not(.empty) {
+    padding: 6px 2px !important;
+    min-height: 50px !important;
+  }
+  .ac-day-text {
+    font-size: 0.65rem !important;
+  }
+}
+
 /* ==========================================
    7. POPUP-FÖNSTRET (AKTIVITETSMODAL)
    ========================================== */
@@ -410,29 +454,58 @@ li button:hover {
   background-color: var(--card-bg) !important;
   border: var(--studio-border);
   border-radius: var(--border-radius);
-  padding: 20px;
+  padding: 15px; /* Något mer kompakt padding på mobilen */
   margin-top: 15px;
   box-shadow: var(--cozy-shadow);
+  box-sizing: border-box !important;
+  width: 100% !important;
+}
+
+#activity-modal .flex {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  width: 100% !important;
 }
 
 #activity-modal button {
   width: 100% !important;
+  margin: 0 !important; 
+  padding: 12px !important; 
+  font-family: var(--font-main);
+  font-size: 0.95rem;
+  border-radius: 12px !important;
+  border: var(--studio-border) !important;
+  cursor: pointer;
+  box-shadow: 2px 2px 0px var(--text-main) !important;
 }
 
 #save-activity { 
   background-color: var(--success) !important; 
   color: #352725 !important; 
-  font-weight: bold; 
+  font-weight: var(--weight-bold); 
 }
 
 #delete-activity { 
   background-color: var(--danger) !important; 
   color: white !important; 
-  font-weight: bold; 
+  font-weight: var(--weight-bold); 
 }
 
 #close-activity-modal { 
   background-color: #cbd5e0 !important; 
   color: #44231e !important; 
-  font-weight: bold; 
+  font-weight: var(--weight-bold); 
+}
+
+@media (min-width: 480px) {
+  #activity-modal {
+    padding: 20px;
+  }
+  #activity-modal .flex {
+    flex-direction: row !important; /* Lägger knapparna bredvid varandra igen */
+  }
+  #activity-modal button {
+    flex: 1 !important; /* Gör alla tre knappar exakt lika breda på datorn */
+  }
 }

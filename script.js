@@ -164,9 +164,8 @@
         renderaKalender(visasAr, visasManad);
     });
 })();
-
 // ============================================================================
-// --- DEL 2: BUDGETMODUL & FLIKSYSTEM (BERÄKNINGAR OCH LOGIK) ---
+// --- DEL 2: BUDGETMODUL & DETALJERAD DIAGNOSUTRAKNING ---
 // ============================================================================
 let utgifter = JSON.parse(localStorage.getItem('budget_utgifter')) || [];
 let redigerarIndex = -1;
@@ -192,12 +191,13 @@ if (localStorage.getItem('budget_saldo') && saldoInput) {
 if (localStorage.getItem('budget_londatum') && lonDatumInput) {
     lonDatumInput.value = localStorage.getItem('budget_londatum');
 }
-if (utgiftDatum) {
-    utgiftDatum.value = new Date().toISOString().split('T')[0];
+if (utgiftDatum && !utgiftDatum.value) {
+    utgiftDatum.value = new Date().getDate();
 }
 
 function kalkyleraBudget() {
     if (!saldoInput || !lonDatumInput || !resultatVy || !utgiftsListaVy) return;
+    
     const nuvarandeSaldo = Number(saldoInput.value);
     const nastaLonDatum = new Date(lonDatumInput.value);
     const idag = new Date();
@@ -207,45 +207,57 @@ function kalkyleraBudget() {
     kommandeLopandeSumma = 0; 
     utgiftsListaVy.innerHTML = "";
 
+    const tidsDiff = nastaLonDatum.getTime() - idag.getTime();
+    const dagarKvar = Math.max(1, Math.ceil(tidsDiff / (1000 * 60 * 60 * 24)));
+
     utgifter.forEach((utgift, index) => {
-        const uDatum = new Date(utgift.datum); 
-        uDatum.setHours(0,0,0,0);
         const li = document.createElement('li');
+        const typEtikett = utgift.typ === 'autogiro' ? 'Autogiro' : 'Löpande';
         
-        li.style.borderLeft = "2px solid " + (utgift.typ === 'autogiro' ? '#4b2e2d' : '#4b2e2d');
-        li.innerHTML = `<span><strong>${utgift.namn}</strong> - ${utgift.belopp} kr (${utgift.typ === 'autogiro' ? 'Autogiro' : 'Löpande'}) <br><small>${utgift.datum}</small></span>
+        li.style.borderLeft = "2px solid " + (utgift.typ === 'autogiro' ? '#916556' : '#916556');
+        li.innerHTML = `<span><strong>${utgift.namn}</strong> - ${utgift.belopp} kr (${typEtikett}) <br><small>Den ${utgift.datum}:e varje månad</small></span>
             <div style="display: flex; gap: 5px;"><button onclick="startaRedigering(${index})">Ändra</button><button onclick="taBortUtgift(${index})">Ta bort</button></div>`;
         utgiftsListaVy.appendChild(li);
 
-        if (uDatum >= idag && uDatum < nastaLonDatum) {
+        let utgiftsDatumObj = new Date(idag.getFullYear(), idag.getMonth(), utgift.datum);
+        utgiftsDatumObj.setHours(0,0,0,0);
+
+        if (utgiftsDatumObj < idag && utgiftsDatumObj.getMonth() === idag.getMonth()) {
+            utgiftsDatumObj = new Date(idag.getFullYear(), idag.getMonth() + 1, utgift.datum);
+        }
+
+        if (utgiftsDatumObj >= idag && utgiftsDatumObj < nastaLonDatum) {
             if (utgift.typ === 'autogiro') kommandeAutogiroSumma += utgift.belopp;
             else kommandeLopandeSumma += utgift.belopp;
         }
     });
 
     const totalaBokadeUtgifter = kommandeAutogiroSumma + kommandeLopandeSumma;
-    const pengarKvarAttLevaPa = nuvarandeSaldo - totalaBokadeUtgifter;
-    const dagarKvar = Math.max(0, Math.ceil((nastaLonDatum.getTime() - idag.getTime()) / (1000 * 60 * 60 * 24)));
+    const fickpengarKvar = nuvarandeSaldo - totalaBokadeUtgifter;
+    const dagsBudget = Math.max(0, Math.floor(fickpengarKvar / dagarKvar));
 
     resultatVy.innerHTML = `
-        <div class="resultat-rad"><span>Dagar kvar till lön:</span><strong>${dagarKvar} dagar</strong></div>
-        <div class="resultat-rad"><span>Reserverat för autogiron:</span><strong>-${kommandeAutogiroSumma} kr</strong></div>
-        <div class="resultat-total"><span>Kvar efter fasta kostnader:</span><strong>${pengarKvarAttLevaPa} kr</strong></div>
+        <div class="resultat-rad" style="border-bottom: 1px solid #44231e22; padding-bottom: 5px;"><span>Reserverat för kommande utgifter:</span><strong style="color: var(--danger);">${totalaBokadeUtgifter} kr</strong></div>
+        <div class="resultat-rad" style="margin-top: 10px;"><span>Dina fickpengar (totalt till lön):</span><strong style="color: #587953;">${fickpengarKvar} kr</strong></div>
+        <div class="resultat-total" style="border-top: 2px dashed #44231e; padding-top: 10px; margin-top: 10px; font-weight: bold; display: flex; justify-content: space-between;"><span>Din dagsbudget:</span><strong style="font-size: 1.2rem; color: ${fickpengarKvar > 0 ? '#587953' : 'var(--danger)'};">${dagsBudget} kr / dag</strong></div>
     `;
 
     localStorage.setItem('budget_utgifter', JSON.stringify(utgifter));
     localStorage.setItem('budget_saldo', saldoInput.value);
     localStorage.setItem('budget_londatum', lonDatumInput.value);
 }
-
+// ============================================================================
+// --- DEL 3: EVENT-HANDLER, PROGNOSPANEL & FLIKSYSTEM ---
+// ============================================================================
 if (laggTillKnapp) {
     laggTillKnapp.addEventListener('click', () => {
         const namn = utgiftNamn.value.trim();
         const belopp = Number(utgiftBelopp.value);
-        const datum = utgiftDatum.value;
+        const datum = Math.min(31, Math.max(1, Number(utgiftDatum.value))); 
         const typ = utgiftTyp.value;
         
-        if (!namn || belopp <= 0 || !datum) return alert("Fyll i alla fält.");
+        if (!namn || belopp <= 0 || isNaN(datum)) return alert("Fyll i alla fält korrekt.");
+        
         if (redigerarIndex === -1) {
             utgifter.push({ namn, belopp, datum, typ });
         } else { 
@@ -284,12 +296,55 @@ window.startaRedigering = function(index) {
 
 if (kollaRadKnapp) {
     kollaRadKnapp.addEventListener('click', () => {
-        const saldoEfterKop = (Number(saldoInput.value) - (kommandeAutogiroSumma + kommandeLopandeSumma)) - Number(kopInput.value);
-        if (saldoEfterKop >= 0) {
-            alert(`Det går bra! Du har råd.\nKvar efter köp: ${saldoEfterKop} kr.`);
+        const nuvarandeSaldo = Number(saldoInput.value);
+        const totalaBokadeUtgifter = kommandeAutogiroSumma + kommandeLopandeSumma;
+        const frittUtrymme = nuvarandeSaldo - totalaBokadeUtgifter;
+        const kopSumma = Number(kopInput.value);
+
+        if (kopSumma <= 0 || isNaN(kopSumma)) return alert("Skriv in en giltig summa för köpet.");
+
+        const nastaLonDatum = new Date(lonDatumInput.value);
+        const idag = new Date();
+        idag.setHours(0,0,0,0);
+        const dagarKvar = Math.max(1, Math.ceil((nastaLonDatum.getTime() - idag.getTime()) / (1000 * 60 * 60 * 24)));
+
+        const nuvarandeDagsbudget = Math.floor(frittUtrymme / dagarKvar);
+        const nyDagsbudget = Math.floor((frittUtrymme - kopSumma) / dagarKvar);
+        const fickpengarEfterKop = frittUtrymme - kopSumma;
+
+        let budgetBeskedHtml = "";
+
+        if (frittUtrymme >= kopSumma) {
+            budgetBeskedHtml = `
+                <div style="margin-top: 15px; padding: 12px; background-color: rgba(88, 121, 83, 0.15); border-radius: 12px; border: 2px solid #587953; text-align: left;">
+                    <strong style="color: #587953; display: block; margin-bottom: 5px; font-size: 1rem;">JA, DU HAR RÅD!</strong>
+                    <span style="font-size: 0.85rem; display: block; line-height: 1.4; color: #44231e;">
+                        Köpet drar inte ner dig på minus. Det kommer sänka din dagsbudget från <strong>${nuvarandeDagsbudget} kr</strong> till <strong>${nyDagsbudget} kr/dag</strong> under de sista ${dagarKvar} dagarna fram till lön.
+                        <br><br>
+                        <strong>Fickpengar kvar totalt:</strong> ${fickpengarEfterKop} kr.
+                    </span>
+                </div>
+            `;
         } else {
-            alert(`Du har inte råd! Du saknar ${Math.abs(saldoEfterKop)} kr.`);
+            const saknas = Math.abs(frittUtrymme - kopSumma);
+            budgetBeskedHtml = `
+                <div style="margin-top: 15px; padding: 12px; background-color: rgba(179, 57, 57, 0.15); border-radius: 12px; border: 2px solid #b33939; text-align: left;">
+                    <strong style="color: #b33939; display: block; margin-bottom: 5px; font-size: 1rem;">NEJ, DU HAR INTE RÅD!</strong>
+                    <span style="font-size: 0.85rem; display: block; line-height: 1.4; color: #44231e;">
+                        Om du genomför detta köp kommer du att <strong>sakna ${saknas} kr</strong> till de räkningar och utgifter som förväntas dras innan lönen kommer. 
+                        <br><br>
+                        Spontanköpet äter upp pengar som redan är öronmärkta för dina fasta kostnader!
+                    </span>
+                </div>
+            `;
         }
+
+        resultatVy.innerHTML = `
+            <div class="resultat-rad" style="border-bottom: 1px solid #44231e22; padding-bottom: 5px;"><span>Reserverat för kommande utgifter:</span><strong style="color: var(--danger);">${totalaBokadeUtgifter} kr</strong></div>
+            <div class="resultat-rad" style="margin-top: 10px;"><span>Dina fickpengar (just nu):</span><strong style="color: #587953;">${frittUtrymme} kr</strong></div>
+            <div class="resultat-total" style="border-top: 2px dashed #44231e; padding-top: 10px; margin-top: 10px; font-weight: bold; display: flex; justify-content: space-between;"><span>Din dagsbudget just nu:</span><strong style="font-size: 1.1rem; color: #587953;">${nuvarandeDagsbudget} kr / dag</strong></div>
+            ${budgetBeskedHtml}
+        `;
     });
 }
 
@@ -300,7 +355,6 @@ window.bytSida = function(sidaId) {
     const aktuellSida = document.getElementById(sidaId); 
     if (aktuellSida) aktuellSida.classList.add('aktiv');
     
-    // Säkerställd knappaktivering utan array-metoder som kan krocka
     const knappar = document.querySelectorAll('.flik-knapp');
     for (let i = 0; i < knappar.length; i++) {
         if (knappar[i].getAttribute('onclick').includes(sidaId)) {
@@ -308,8 +362,7 @@ window.bytSida = function(sidaId) {
             break;
         }
     }
-
-    localStorage.setItem('senaste_sida', sidaId);
+    localStorage.setItem('senaste_sida', senderId = sidaId);
 };
 
 if (saldoInput) saldoInput.addEventListener('input', kalkyleraBudget);
