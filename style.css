@@ -1,5 +1,438 @@
-.flik-meny { display: flex; gap: 10px; margin-bottom: 25px; }
-.flik-knapp { flex: 1; padding: 12px; font-weight: 600; cursor: pointer; border-radius: 8px; border: none; background: #cbd5e0; }
-.flik-knapp.aktiv { background-color: var(--primary); color: white; }
-.sida { display: none; }
-.sida.aktiv { display: block; }
+/* ==========================================
+   1. GLOBAL FÄRGPALETT & VARIABLER
+   ========================================== */
+
+:root {
+  --primary: #916556;            
+  --bg-color: #b9928569;         
+  --card-bg: #ffffff81;            
+  --text-main: #44231e;          
+  --text-muted: #6b4742;         
+  --success: #c0a19ee3;            
+  --danger: #5a3b3b;             
+  
+  --border-radius: 24px;         
+  --studio-border: 2px solid #44231e; 
+  --cozy-shadow: 3px 3px 0px rgba(68, 35, 30, 0.15); 
+}
+
+body { 
+  font-family: 'Inter', sans-serif; 
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  max-width: 650px; 
+  margin: 40px auto; 
+  padding: 0 20px; 
+  line-height: 1.6; 
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 2.5rem;
+  color: #3a2520;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+/* ==========================================
+   2. FLIKMENY & SIDHANTERING
+   ========================================== */
+.flik-meny { 
+  display: flex; 
+  gap: 12px; 
+  margin-bottom: 30px; 
+}
+
+.flik-knapp { 
+  flex: 1; 
+  padding: 14px 12px; 
+  font-weight: 600; 
+  font-family: 'Inter', sans-serif;
+  cursor: pointer; 
+  border-radius: 16px; 
+  border: var(--studio-border); 
+  background: var(--card-bg);
+  color: var(--text-main);
+  box-shadow: 2px 2px 0px var(--text-main); 
+  transition: all 0.1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.flik-knapp:hover {
+  transform: translate(1px, 1px);
+  box-shadow: 3px 3px 0px var(--text-main);
+}
+
+.flik-knapp.aktiv { 
+  background-color: var(--primary); 
+  color: #fdfbf7; 
+  transform: translate(2px, 2px); 
+  box-shadow: 0px 0px 0px var(--text-main); 
+}
+
+.sida { 
+  display: none; 
+}
+
+.sida.aktiv { 
+  display: block; 
+}
+
+/* ==========================================
+   3. SEKTIONSKORT & HUVUDRUBRIKER
+   ========================================== */
+section {
+  background: var(--card-bg);
+  padding: 30px 25px;
+  margin-bottom: 30px;
+  border-radius: var(--border-radius); 
+  border: var(--studio-border); 
+  box-shadow: var(--cozy-shadow); 
+  position: relative;
+  text-align: center; 
+}
+
+h2 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-top: 0;
+  margin-bottom: 25px;
+  color: var(--text-main);
+  position: relative;
+  padding-bottom: 12px;
+  border-bottom: var(--studio-border); 
+}
+
+h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+.flex { 
+  display: flex; 
+  gap: 15px; 
+  margin-bottom: 15px; 
+  flex-wrap: wrap;
+}
+
+.flex label {
+  flex: 1;
+  min-width: 140px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-align: left;
+}
+
+/* ==========================================
+   4. FORMULÄR, INMALTNINGSFÄLT & BUDGETKNAPPAR
+   ========================================== */
+input, select, section button {
+  background-color: #fffbf7 !important;
+  border: var(--studio-border) !important;
+  border-radius: 12px !important;
+  padding: 10px 12px !important;
+  color: var(--text-main) !important;
+  font-family: 'Inter', sans-serif;
+  font-weight: 550;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+input:focus, select:focus {
+  outline: none;
+  background-color: #ffffff !important;
+}
+
+section button {
+  background-color: var(--primary);
+  color: var(--text-muted);
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 15px;
+  box-shadow: 2px 2px 0px var(--text-main);
+}
+
+section button:hover {
+  background: #8c5a4e75 !important; 
+  transform: translate(1px, 1px) !important;
+  box-shadow: 0px 1px 0px #44231e !important;
+}
+
+/* Utgiftslistan */
+ul { 
+  list-style: none;
+  padding-left: 0; 
+  margin: 0;
+}
+
+li {
+  background: #6e4e412f;
+  padding: 10px 15px;
+  border-radius: 7px;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+  color: var(--text-main);
+  border: 1.9px solid var(--text-main);
+}
+
+li button {
+  width: auto !important;
+  margin: 0 !important;
+  padding: 4px 8px !important;
+  background-color: transparent !important;
+  color: var(--text-main) !important;
+  border: 1px solid #9c8d64 !important;
+  font-size: 0.8rem;
+  box-shadow: none !important;
+}
+
+li button:hover {
+  background-color: #3a300e !important;
+  color: rgba(255, 255, 255, 0.541) !important;
+  border-color: #3a300e !important;
+}
+
+/* Resultatsektionen */
+.resultat-box {
+  background-color: #44231e28;
+  border-radius: 18px; 
+  border: 1.9px solid #44231e !important; 
+  padding: 14px;
+}
+
+.resultat-rad {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+  font-weight: 550;
+}
+
+.resultat-total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1.3px solid var(--text-main);
+}
+
+/* ==========================================
+   5. TRÄNINGSKALENDER: BEHÅLLARE & RUTNÄT
+   ========================================== */
+.ac-calendar-container {
+  font-family: 'Inter', sans-serif;
+  background-color: rgba(95, 66, 60, 0.151); 
+  color: #44231e; 
+  width: 100%;
+  max-width: 450px; 
+  padding: 20px;
+  border-radius: 18px; 
+  border: 2px solid #44231e !important; 
+  user-select: none;
+  box-sizing: border-box;
+  margin: 0 auto !important; 
+}
+
+.ac-calendar-header {
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: space-between !important;
+  align-items: center !important; 
+  margin-bottom: 20px !important;
+  width: 100% !important;
+  height: 35px !important; 
+}
+
+.ac-month-title {
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.5px !important;
+  white-space: nowrap !important;
+  color: #30201d !important;
+  flex: 1 !important; 
+  display: flex !important;
+  justify-content: center !important; 
+  align-items: center !important;    
+  text-align: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.ac-arrow {
+  background: #754a3f !important; 
+  border: 2px solid #44231e !important; 
+  outline: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 30px !important; 
+  height: 30px !important;
+  min-width: 30px !important;
+  border-radius: 50% !important;
+  box-shadow: 0px 1px 0px #44231e !important; 
+  color: #fdfbf7 !important; 
+  font-size: 0.75rem !important; 
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  transition: all 0.1s ease !important;
+}
+
+.ac-arrow:hover {
+  background: #8c5a4e !important; 
+  transform: translate(1px, 1px) !important;
+  box-shadow: 0px 1px 0px #44231e !important;
+}
+
+.ac-arrow:active {
+  transform: translate(2px, 2px) !important;
+  box-shadow: 1px 1px 0px #44231e !important;
+}
+
+.ac-weekdays, .ac-days {
+  display: grid !important;
+  grid-template-columns: repeat(7, 1fr) !important;
+  text-align: center !important;
+  width: 100% !important;
+}
+
+.ac-weekdays {
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: #3b2b25; 
+  margin-bottom: 12px;
+}
+
+.ac-days {
+  font-size: 0.85rem;
+  row-gap: 12px; 
+}
+
+/* ==========================================
+   6. TRÄNINGSKALENDER: DAGAR, DATUM & BOXAR
+   ========================================== */
+.ac-days div:not(.empty) {
+  height: 50px !important; 
+  width: 50px !important; 
+  max-width: 50px !important;
+  min-width: 50px !important;
+  margin: 0 auto !important;
+  display: flex !important;
+  flex-direction: column !important; 
+  align-items: center !important;
+  justify-content: flex-start !important; 
+  padding: 4px 2px !important;
+  position: relative; 
+  border-radius: 8px !important; 
+  border: 0.5px solid #44231e6c !important; 
+  background-color: var(--card-bg) !important;
+  box-shadow: 1px 2px 0px rgba(68, 35, 30, 0.15) !important; 
+  box-sizing: border-box !important;
+  transition: all 0.1s ease;
+  overflow: hidden !important; 
+}
+
+.ac-day-number {
+  font-weight: 700;
+  font-size: 0.80rem;
+  margin-bottom: 2px;
+  flex-shrink: 0; 
+}
+
+.ac-day-text {
+  font-size: 0.65rem !important;
+  line-height: 1.1 !important;
+  font-weight: 600;
+  color: #352725 !important;
+  background-color: var(--success) !important; 
+  padding: 1px 2px !important;
+  border-radius: 3px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  white-space: nowrap !important; 
+  overflow: hidden !important;    
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.ac-days div:not(.empty):hover {
+  background-color: rgba(117, 74, 63, 0.08) !important; 
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0px rgba(68, 35, 30, 0.2) !important;
+}
+
+.ac-days .today {
+  background-color: rgba(117, 74, 63, 0.15) !important; 
+  border-color: var(--primary) !important;
+}
+
+.ac-days .today .ac-day-number {
+  color: var(--primary); 
+}
+
+.ac-day-plus {
+  font-size: 0.75rem !important;
+  color: var(--primary) !important; 
+  font-weight: bold;
+  margin-top: auto;
+  opacity: 0; 
+  transition: opacity 0.15s ease;
+}
+
+.ac-days div:not(.empty):hover .ac-day-plus {
+  opacity: 1;
+}
+
+.ac-days div.has-activity:hover .ac-day-plus {
+  opacity: 0 !important; 
+}
+
+.ac-days div.is-selecting {
+  border: 1px solid #44231e !important;
+  background-color: rgba(117, 74, 63, 0.25) !important;
+  box-shadow: 1px 1px 0px #44231e !important; 
+  transform: translate(0px, 0px);
+}
+
+/* ==========================================
+   7. POPUP-FÖNSTRET (AKTIVITETSMODAL)
+   ========================================== */
+#activity-modal {
+  background-color: var(--card-bg) !important;
+  border: var(--studio-border);
+  border-radius: var(--border-radius);
+  padding: 20px;
+  margin-top: 15px;
+  box-shadow: var(--cozy-shadow);
+}
+
+#activity-modal button {
+  width: 100% !important;
+}
+
+#save-activity { 
+  background-color: var(--success) !important; 
+  color: #352725 !important; 
+  font-weight: bold; 
+}
+
+#delete-activity { 
+  background-color: var(--danger) !important; 
+  color: white !important; 
+  font-weight: bold; 
+}
+
+#close-activity-modal { 
+  background-color: #cbd5e0 !important; 
+  color: #44231e !important; 
+  font-weight: bold; 
+}
